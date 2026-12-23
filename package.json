@@ -14,7 +14,8 @@
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "express": "^4.21.2",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.1",
+    "three": "^0.160.0"
   },
   "devDependencies": {
     "electron": "^35.0.0",
@@ -23,9 +24,26 @@
   "build": {
     "appId": "com.tacticalstrike.desktop",
     "productName": "Tactical Strike",
-    "directories": { "output": "release" },
-    "files": ["electron/**/*", "public/**/*", "server.js", "package.json", "node_modules/**/*"],
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "public/**/*",
+      "server.js",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
