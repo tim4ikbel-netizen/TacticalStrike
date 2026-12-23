@@ -19,7 +19,7 @@ let db=await load();
 const sessions=new Map(),online=new Map(),rooms=new Map();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,Number.isFinite(v)?v:a));
 const cleanName=v=>String(v||"").trim().toLowerCase();
-app.use(express.json({limit:"32kb"}));app.use(express.static(path.join(__dirname,"public")));
+app.use(express.json({limit:"32kb"}));app.use("/vendor/three",express.static(path.join(__dirname,"node_modules/three")));app.use(express.static(path.join(__dirname,"public")));
 app.get("/healthz",(_,res)=>res.json({ok:true,players:online.size,rooms:rooms.size,uptime:Math.round(process.uptime())}));
 function publicUser(u){return {username:u.username,friends:u.friends||[],requests:u.requests||[]}}
 function auth(req,res,next){const token=(req.headers.authorization||"").replace(/^Bearer /,"");const username=sessions.get(token);if(!username||!db.users[username])return res.status(401).json({error:"Please sign in again"});req.user=db.users[username];next()}
