@@ -1,14 +1,36 @@
 {
-  "name": "tacticalstrike",
-  "version": "0.1.0",
+  "name": "tactical-strike",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
+  "description": "Tactical Strike desktop FPS",
+  "main": "electron/main.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:dir": "electron-builder --dir"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "express": "^4.21.2",
     "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.tacticalstrike.desktop",
+    "productName": "Tactical Strike",
+    "directories": { "output": "release" },
+    "files": ["electron/**/*", "public/**/*", "server.js", "package.json", "node_modules/**/*"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
   }
 }
